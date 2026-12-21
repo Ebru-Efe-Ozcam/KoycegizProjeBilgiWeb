@@ -1,1 +1,297 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Köyceğiz İlçe Milli Eğitim Müdürlüğü Proje Bilgi Sistemi</title>
 
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: Arial, sans-serif;
+            background: #f1f5fa;
+            color: #203047;
+        }
+
+        header {
+            background: linear-gradient(120deg, #102d50, #1769aa);
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        header h1 {
+            font-size: clamp(24px, 4vw, 36px);
+            margin: 0 0 12px;
+        }
+
+        header h2 { margin: 0 0 12px; }
+
+        nav {
+            background: #0b2442;
+            padding: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 9px 12px;
+            border-radius: 6px;
+        }
+
+        nav a:hover { background: #2869a5; }
+
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1150px;
+            margin: auto;
+            padding: 30px 16px;
+        }
+
+        .intro, .program {
+            background: white;
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 18px #102d5010;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            border: 1px solid #dce6f0;
+            border-radius: 10px;
+            padding: 18px;
+            background: #f8fbff;
+        }
+
+        .card h3 { margin-top: 0; color: #125b99; }
+
+        .card p { line-height: 1.5; }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 14px;
+            background: #1769aa;
+            color: white;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .btn:hover { background: #0b487c; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        th, td {
+            padding: 11px;
+            border: 1px solid #dce6f0;
+            text-align: left;
+        }
+
+        th { background: #e9f2fb; }
+
+        .table-wrap { overflow-x: auto; }
+
+        footer {
+            margin-top: auto;
+            background: #102d50;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            line-height: 1.6;
+        }
+
+        footer p { margin: 5px 0; }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Köyceğiz İlçe Milli Eğitim Müdürlüğü</h1>
+    <h2>Proje Bilgi Sistemi</h2>
+    <p>Eğitimde Proje, İş Birliği ve Yenilik</p>
+</header>
+
+<nav>
+    <a href="#anasayfa">Ana Sayfa</a>
+    <a href="#tubitak">TÜBİTAK</a>
+    <a href="#stem">STEM</a>
+    <a href="#etwinning">eTwinning</a>
+    <a href="#erasmus">Erasmus</a>
+</nav>
+
+<main id="anasayfa">
+
+    <section class="intro">
+        <h2>Proje Bilgi Sistemine Hoş Geldiniz</h2>
+        <p>
+            Köyceğiz ilçesinde yürütülen ulusal ve uluslararası
+            eğitim projelerini bir araya getiren bilgi platformu.
+        </p>
+    </section>
+
+    <section class="program" id="tubitak">
+        <h2>TÜBİTAK Proje Programları</h2>
+        <div class="grid" id="tubitakList"></div>
+    </section>
+
+    <section class="program" id="stem">
+        <h2>STEM Projeleri</h2>
+        <div id="stemList"></div>
+    </section>
+
+    <section class="program" id="etwinning">
+        <h2>eTwinning Projeleri</h2>
+        <div id="etwinningList"></div>
+    </section>
+
+    <section class="program" id="erasmus">
+        <h2>Erasmus Projeleri</h2>
+        <div id="erasmusList"></div>
+    </section>
+
+</main>
+
+<footer>
+    <p>
+        &copy; <span id="year"></span>
+        Köyceğiz İlçe Milli Eğitim Müdürlüğü Proje Bilgi Sistemi
+    </p>
+    <p>Bu platform Ebru EFE ÖZÇAM tarafından hazırlanmıştır.</p>
+    <p>Tüm hakları saklıdır.</p>
+</footer>
+
+<script>
+    const programs = [
+        { code: "bilim", name: "TÜBİTAK Bilim Söyleşileri" },
+        { code: "2204a", name: "TÜBİTAK 2204A" },
+        { code: "2204b", name: "TÜBİTAK 2204B" },
+        { code: "4004", name: "TÜBİTAK 4004" },
+        { code: "4005", name: "TÜBİTAK 4005" },
+        { code: "4006", name: "TÜBİTAK 4006" },
+        { code: "4008", name: "TÜBİTAK 4008" },
+        { code: "4009", name: "TÜBİTAK 4009" }
+    ];
+
+    // Yalnızca yayımlanması uygun okul bilgileri eklenmelidir.
+    const records = [];
+
+    function createTable(code) {
+        const is2204 = code === "2204a" || code === "2204b";
+        const filtered = records.filter(r => r.program === code);
+
+        const wrap = document.createElement("div");
+        wrap.className = "table-wrap";
+
+        const table = document.createElement("table");
+
+        const head = document.createElement("thead");
+        const headRow = document.createElement("tr");
+
+        const headings = is2204
+            ? ["Başvuran Okullar", "Başvurulan Proje Sayısı", "Yıl"]
+            : ["Proje Başvurusu Yapan Okullar", "Yıl", "Durum"];
+
+        headings.forEach(text => {
+            const th = document.createElement("th");
+            th.textContent = text;
+            headRow.appendChild(th);
+        });
+
+        head.appendChild(headRow);
+        table.appendChild(head);
+
+        const body = document.createElement("tbody");
+
+        if (filtered.length === 0) {
+            const tr = document.createElement("tr");
+            const td = document.createElement("td");
+            td.colSpan = 3;
+            td.textContent = "Henüz kayıt eklenmedi.";
+            tr.appendChild(td);
+            body.appendChild(tr);
+        }
+
+        filtered.forEach(record => {
+            const tr = document.createElement("tr");
+            const values = is2204
+                ? [record.school, record.count, record.year]
+                : [record.school, record.year, record.status];
+
+            values.forEach(value => {
+                const td = document.createElement("td");
+                td.textContent = value ?? "";
+                tr.appendChild(td);
+            });
+
+            body.appendChild(tr);
+        });
+
+        table.appendChild(body);
+        wrap.appendChild(table);
+        return wrap;
+    }
+
+    const tubitakList = document.getElementById("tubitakList");
+
+    programs.forEach(program => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const title = document.createElement("h3");
+        title.textContent = program.name;
+        card.appendChild(title);
+
+        card.appendChild(createTable(program.code));
+
+        tubitakList.appendChild(card);
+    });
+
+    function renderOtherProgram(id, code) {
+        const container = document.getElementById(id);
+        const list = records.filter(r => r.program === code);
+
+        if (list.length === 0) {
+            container.textContent = "Henüz okul veya proje kaydı eklenmedi.";
+            return;
+        }
+
+        const ul = document.createElement("ul");
+        list.forEach(record => {
+            const li = document.createElement("li");
+            li.textContent = record.school + " (" + record.year + ")";
+            ul.appendChild(li);
+        });
+        container.appendChild(ul);
+    }
+
+    renderOtherProgram("stemList", "stem");
+    renderOtherProgram("etwinningList", "etwinning");
+    renderOtherProgram("erasmusList", "erasmus");
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+</script>
+
+</body>
+</html>
